@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { getEntry } from "astro:content";
+
+const entry = await getEntry('pages', 'index'); // uses src/content/pages/index.md
+const { Content } = await entry.render();
+---
+<Base>
+  <section class="container">
+    <Content />
+  </section>
+</Base>
+

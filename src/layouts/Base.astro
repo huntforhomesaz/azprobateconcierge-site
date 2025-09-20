@@ -1,0 +1,26 @@
+---
+import Footer from "../components/Footer.astro";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <slot name="head" />
+    <style>
+      :root {
+        --c-teal:#2d7e7f; --c-copper:#8c5e3c; --c-dg:#4a4746; --c-ng:#808080;
+        --font: Georgia, 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
+      }
+      html { font-family: var(--font); color: var(--c-dg); }
+      a { text-decoration: underline; }
+      .container { max-width: 80rem; margin: 0 auto; padding: 1.5rem; }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

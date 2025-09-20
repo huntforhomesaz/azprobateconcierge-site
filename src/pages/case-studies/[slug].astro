@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, getEntryBySlug } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("case-studies");
+  return entries.map(e => ({
+    params: { slug: e.slug ?? e.id },
+  }));
+}
+
+const { slug } = Astro.params;
+const entry = await getEntryBySlug("case-studies", slug);
+if (!entry) {
+  return new Response(null, { status: 404 });
+}
+const { Content } = await entry.render();
+---
+<Base>
+  <section class="container">
+    <Content />
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+local_backend: true
+backend:
+  name: git-gateway
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    folder: "src/content/pages"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: "title", label: "Title" }
+      - { name: "description", label: "Description", required: false }
+      - { name: "slug", label: "Slug", required: false }
+      - { name: "noindex", label: "Noindex", widget: "boolean", required: false }
+      - { name: "body", label: "Body", widget: "markdown" }
+
+  - name: "case-studies"
+    label: "Case Studies"
+    folder: "src/content/case-studies"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: "title", label: "Title" }
+      - { name: "description", label: "Description", required: false }
+      - { name: "client", label: "Client", required: false }
+      - { name: "outcome", label: "Outcome", required: false }
+      - { name: "body", label: "Body", widget: "markdown" }

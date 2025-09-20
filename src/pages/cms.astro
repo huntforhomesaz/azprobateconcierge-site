@@ -1,0 +1,74 @@
+---
+/* Decap CMS at /cms with inline config + visible loading + error guard */
+---
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Content Admin</title>
+  </head>
+  <body>
+    <h1 style="font-family: Georgia, serif; padding:16px;">CMS loading…</h1>
+    <noscript>Enable JavaScript to use the CMS.</noscript>
+
+    <!-- Use Decap CMS (new package) instead of deprecated netlify-cms -->
+    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+    <script>
+      window.CMS_MANUAL_INIT = true;
+
+      function bootCMS() {
+        if (!window.CMS) {
+          document.body.insertAdjacentHTML('beforeend', '<p style="color:red;padding:16px;">CMS failed to load (no window.CMS). Check your network/adblock and try again.</p>');
+          return;
+        }
+        CMS.init({
+          config: {
+            local_backend: true,
+            backend: { name: "git-gateway" },
+            media_folder: "public/uploads",
+            public_folder: "/uploads",
+            collections: [
+              {
+                name: "pages",
+                label: "Pages",
+                folder: "src/content/pages",
+                create: true,
+                slug: "{{slug}}",
+                fields: [
+                  { name: "title", label: "Title" },
+                  { name: "description", label: "Description", required: false },
+                  { name: "slug", label: "Slug", required: false },
+                  { name: "noindex", label: "Noindex", widget: "boolean", required: false },
+                  { name: "body", label: "Body", widget: "markdown" }
+                ]
+              },
+              {
+                name: "case-studies",
+                label: "Case Studies",
+                folder: "src/content/case-studies",
+                create: true,
+                slug: "{{slug}}",
+                fields: [
+                  { name: "title", label: "Title" },
+                  { name: "description", label: "Description", required: false },
+                  { name: "client", label: "Client", required: false },
+                  { name: "outcome", label: "Outcome", required: false },
+                  { name: "body", label: "Body", widget: "markdown" }
+                ]
+              }
+            ]
+          }
+        });
+      }
+
+      // Wait for the script to load, then boot
+      if (document.readyState === 'complete') {
+        setTimeout(bootCMS, 0);
+      } else {
+        window.addEventListener('load', bootCMS);
+      }
+    </script>
+  </body>
+</html>

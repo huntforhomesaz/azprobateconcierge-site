@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection, getEntryBySlug } from "astro:content";
+
+export async function getStaticPaths() {
+  // Build static routes for every markdown file in src/content/pages,
+  // except the homepage (index.md).
+  const entries = await getCollection("pages");
+  return entries
+    .filter(e => e.id !== "index") // ignore homepage
+    .map(e => ({
+      params: { slug: e.slug ?? e.id }, // use collection slug or filename
+    }));
+}
+
+const { slug } = Astro.params;
+const entry = await getEntryBySlug("pages", slug);
+if (!entry) {
+  // 404 for unknown slugs
+  return new Response(null, { status: 404 });
+}
+const { Content } = await entry.render();
+---
+<Base>
+  <section class="container">
+    <Content />
+  </section>
+</Base>
